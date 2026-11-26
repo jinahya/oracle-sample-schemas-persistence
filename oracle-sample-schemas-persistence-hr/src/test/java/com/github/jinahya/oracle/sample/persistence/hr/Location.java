@@ -121,7 +121,7 @@ public class Location
     @Valid
     @ManyToOne(optional = true, fetch = FetchType.LAZY)
     @JoinColumn(name = Location.COLUMN_NAME_COUNTRY_ID,
-                nullable = COLUMN_NULLABLE_COUNTRY_ID,
+                nullable = true,
                 insertable = true,
                 updatable = true
     )

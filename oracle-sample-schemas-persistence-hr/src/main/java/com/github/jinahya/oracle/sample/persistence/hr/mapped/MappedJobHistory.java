@@ -83,11 +83,6 @@ public abstract class MappedJobHistory {
     public static final String COLUMN_NAME_EMPLOYEE_ID = "EMPLOYEE_ID";
 
     /**
-     * Whether the {@value #COLUMN_NAME_EMPLOYEE_ID} column is nullable. The value is {@value}.
-     */
-    public static final boolean COLUMN_NULLABLE_EMPLOYEE_ID = false;
-
-    /**
      * The precision of the {@value #COLUMN_NAME_EMPLOYEE_ID} column. The value is {@value}.
      */
     public static final int COLUMN_PRECISION_EMPLOYEE_ID = 6;
@@ -139,11 +134,6 @@ public abstract class MappedJobHistory {
      */
     public static final String COLUMN_NAME_START_DATE = "START_DATE";
 
-    /**
-     * Whether the {@value #COLUMN_NAME_START_DATE} column is nullable. The value is {@value}.
-     */
-    public static final boolean COLUMN_NULLABLE_START_DATE = false;
-
     // ---------------------------------------------------------------------------------- START_DATE
 
     /**
@@ -181,11 +171,6 @@ public abstract class MappedJobHistory {
     public static final String COLUMN_NAME_JOB_ID = "JOB_ID";
 
     /**
-     * Whether the {@value #COLUMN_NAME_JOB_ID} column is nullable. The value is {@value}.
-     */
-    public static final boolean COLUMN_NULLABLE_JOB_ID = false;
-
-    /**
      * The length of the {@value #COLUMN_NAME_JOB_ID} column. The value is {@value}.
      */
     public static final int COLUMN_LENGTH_JOB_ID = 10;
@@ -213,11 +198,6 @@ public abstract class MappedJobHistory {
      * maps. The value is {@value}.
      */
     public static final String COLUMN_NAME_DEPARTMENT_ID = "DEPARTMENT_ID";
-
-    /**
-     * Whether the {@value #COLUMN_NAME_DEPARTMENT_ID} column is nullable. The value is {@value}.
-     */
-    public static final boolean COLUMN_NULLABLE_DEPARTMENT_ID = true;
 
     /**
      * The precision of the {@value #COLUMN_NAME_DEPARTMENT_ID} column. The value is {@value}.
@@ -477,7 +457,7 @@ public abstract class MappedJobHistory {
     @NotNull
     @Basic(optional = false, fetch = FetchType.EAGER)
     @Column(name = COLUMN_NAME_JOB_ID,
-            nullable = COLUMN_NULLABLE_JOB_ID,
+            nullable = false,
             insertable = false,
             updatable = false,
             length = COLUMN_LENGTH_JOB_ID,
@@ -492,7 +472,7 @@ public abstract class MappedJobHistory {
     @Min(ATTRIBUTE_MIN_DEPARTMENT_ID)
     @Basic(optional = true, fetch = FetchType.EAGER)
     @Column(name = COLUMN_NAME_DEPARTMENT_ID,
-            nullable = COLUMN_NULLABLE_DEPARTMENT_ID,
+            nullable = true,
             insertable = false,
             updatable = false,
             precision = COLUMN_PRECISION_DEPARTMENT_ID,

@@ -179,7 +179,7 @@ public class Department
     @Valid
     @ManyToOne(optional = true, fetch = FetchType.LAZY)
     @JoinColumn(name = COLUMN_NAME_MANAGER_ID,
-                nullable = COLUMN_NULLABLE_MANAGER_ID,
+                nullable = true,
                 insertable = true,
                 updatable = true
     )
@@ -190,7 +190,7 @@ public class Department
     @Valid
     @ManyToOne(optional = true, fetch = FetchType.LAZY)
     @JoinColumn(name = COLUMN_NAME_LOCATION_ID,
-                nullable = COLUMN_NULLABLE_LOCATION_ID,
+                nullable = true,
                 insertable = true,
                 updatable = true
     )

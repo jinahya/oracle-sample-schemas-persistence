@@ -148,7 +148,7 @@ public class JobHistory
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = COLUMN_NAME_EMPLOYEE_ID,
                 referencedColumnName = Employee.COLUMN_NAME_EMPLOYEE_ID,
-                nullable = COLUMN_NULLABLE_EMPLOYEE_ID,
+                nullable = false,
                 insertable = false,
                 updatable = false
     )
@@ -161,7 +161,7 @@ public class JobHistory
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = COLUMN_NAME_JOB_ID,
                 referencedColumnName = Job.COLUMN_NAME_JOB_ID,
-                nullable = COLUMN_NULLABLE_JOB_ID,
+                nullable = false,
                 insertable = false,
                 updatable = false
     )
@@ -173,7 +173,7 @@ public class JobHistory
     @ManyToOne(optional = true, fetch = FetchType.LAZY)
     @JoinColumn(name = COLUMN_NAME_DEPARTMENT_ID,
                 referencedColumnName = Department.COLUMN_NAME_DEPARTMENT_ID,
-                nullable = COLUMN_NULLABLE_DEPARTMENT_ID,
+                nullable = true,
                 insertable = false,
                 updatable = false
     )

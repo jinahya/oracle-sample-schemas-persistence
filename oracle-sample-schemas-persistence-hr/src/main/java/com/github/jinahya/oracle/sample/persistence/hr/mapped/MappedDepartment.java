@@ -143,11 +143,6 @@ public abstract class MappedDepartment {
     public static final String COLUMN_NAME_MANAGER_ID = "MANAGER_ID";
 
     /**
-     * Whether the {@value #COLUMN_NAME_MANAGER_ID} column is nullable. The value is {@value}.
-     */
-    public static final boolean COLUMN_NULLABLE_MANAGER_ID = true;
-
-    /**
      * The precision of the {@value #COLUMN_NAME_MANAGER_ID} column. The value is {@value}.
      */
     public static final int COLUMN_PRECISION_MANAGER_ID = 6;
@@ -192,11 +187,6 @@ public abstract class MappedDepartment {
      * maps. The value is {@value}.
      */
     public static final String COLUMN_NAME_LOCATION_ID = "LOCATION_ID";
-
-    /**
-     * Whether the {@value #COLUMN_NAME_LOCATION_ID} column is nullable. The value is {@value}.
-     */
-    public static final boolean COLUMN_NULLABLE_LOCATION_ID = true;
 
     /**
      * The precision of the {@value #COLUMN_NAME_LOCATION_ID} column. The value is {@value}.
@@ -410,7 +400,7 @@ public abstract class MappedDepartment {
     @Min(ATTRIBUTE_MIN_MANAGER_ID)
     @Basic(optional = true, fetch = FetchType.EAGER)
     @Column(name = COLUMN_NAME_MANAGER_ID,
-            nullable = COLUMN_NULLABLE_MANAGER_ID,
+            nullable = true,
             insertable = false,
             updatable = false,
             precision = COLUMN_PRECISION_MANAGER_ID,
@@ -429,7 +419,7 @@ public abstract class MappedDepartment {
     @Min(ATTRIBUTE_MIN_LOCATION_ID)
     @Basic(optional = true, fetch = FetchType.EAGER)
     @Column(name = COLUMN_NAME_LOCATION_ID,
-            nullable = COLUMN_NULLABLE_LOCATION_ID,
+            nullable = true,
             insertable = false,
             updatable = false,
             precision = COLUMN_PRECISION_LOCATION_ID,

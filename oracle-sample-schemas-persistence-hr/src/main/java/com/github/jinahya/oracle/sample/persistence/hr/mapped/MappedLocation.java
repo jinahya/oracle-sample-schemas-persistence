@@ -235,11 +235,6 @@ public abstract class MappedLocation {
     public static final String COLUMN_NAME_COUNTRY_ID = "COUNTRY_ID";
 
     /**
-     * Whether the {@value #COLUMN_NAME_COUNTRY_ID} column is nullable. The value is {@value}.
-     */
-    public static final boolean COLUMN_NULLABLE_COUNTRY_ID = true;
-
-    /**
      * The length of the {@value #COLUMN_NAME_COUNTRY_ID} column. The value is {@value}.
      */
     public static final int COLUMN_LENGTH_COUNTRY_ID = 2;
@@ -522,7 +517,7 @@ public abstract class MappedLocation {
     @Size(max = SIZE_MAX_COUNTRY_ID)
     @Basic(optional = true, fetch = FetchType.EAGER)
     @Column(name = COLUMN_NAME_COUNTRY_ID,
-            nullable = COLUMN_NULLABLE_COUNTRY_ID,
+            nullable = true,
             insertable = false,
             updatable = false,
             length = COLUMN_LENGTH_COUNTRY_ID,
