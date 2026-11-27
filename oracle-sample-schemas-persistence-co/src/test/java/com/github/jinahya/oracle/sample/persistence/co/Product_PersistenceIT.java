@@ -27,6 +27,7 @@ import com.github.jinahya.persistence.test.util.condition.DisabledOnUnwovenEclip
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.PersistenceException;
+import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -48,6 +49,7 @@ import static org.junit.jupiter.api.Assumptions.assumeTrue;
  *
  * @author Jin Kwon &lt;onacit_at_gmail.com&gt;
  */
+@Slf4j
 class Product_PersistenceIT
         extends _Entity_PersistenceIT<Product, Long> {
 
@@ -71,6 +73,31 @@ class Product_PersistenceIT
                                                   final EntityManager entityManager,
                                                   final Product entityInstance) {
         super.randomEntityInstanceSelected__(entityManagerFactory, entityManager, entityInstance);
+        // saves PRODUCT_DETAILS, parsed first, and PRODUCT_IMAGE, if any, to target
+        final var productDetails = entityInstance.getProductDetails();
+        if (productDetails == null) {
+            log.debug("no product details: {}", entityInstance);
+        } else {
+            assertThat(___JsonProcessing_TestUtils.readObject(productDetails)).isNotNull();
+            final var path = ___Content_TestUtils.save(
+                    productDetails,
+                    ___Content_TestUtils.name(Product.TABLE_NAME, entityInstance.getProductId(),
+                                              Product.COLUMN_NAME_PRODUCT_DETAILS) + ".json"
+            );
+            log.debug("product details saved to {}", path.toAbsolutePath());
+        }
+        final var productImage = entityInstance.getProductImage();
+        if (productImage == null) {
+            log.debug("no product image: {}", entityInstance);
+        } else {
+            final var path = ___Content_TestUtils.save(
+                    productImage,
+                    ___Content_TestUtils.name(Product.TABLE_NAME, entityInstance.getProductId(),
+                                              Product.COLUMN_NAME_PRODUCT_IMAGE) + "." +
+                    ___Content_TestUtils.extension(entityInstance.getImageMimeType())
+            );
+            log.debug("product image saved to {}", path.toAbsolutePath());
+        }
     }
 
     // ---------------------------------------------------------------------------------------------

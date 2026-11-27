@@ -21,6 +21,9 @@ package com.github.jinahya.oracle.sample.persistence.co;
  */
 
 import com.github.jinahya.oracle.sample.persistence.shared._Entity_PersistenceIT;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -36,12 +39,34 @@ import static org.assertj.core.api.Assumptions.assumeThat;
  *
  * @author Jin Kwon &lt;onacit_at_gmail.com&gt;
  */
+@Slf4j
 class Store_PersistenceIT
         extends _Entity_PersistenceIT<Store, Long> {
 
     // ---------------------------------------------------------------------------------------------
     Store_PersistenceIT() {
         super(Store.class, Long.class, __PersistenceIT_Utils.PERSISTENCE_UNIT_NAME);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    @Override
+    protected void randomEntityInstanceSelected__(final EntityManagerFactory entityManagerFactory,
+                                                  final EntityManager entityManager,
+                                                  final Store entityInstance) {
+        super.randomEntityInstanceSelected__(entityManagerFactory, entityManager, entityInstance);
+        // saves LOGO, if any, to target
+        final var logo = entityInstance.getLogo();
+        if (logo == null) {
+            log.debug("no logo: {}", entityInstance);
+            return;
+        }
+        final var path = ___Content_TestUtils.save(
+                logo,
+                ___Content_TestUtils.name(Store.TABLE_NAME, entityInstance.getStoreId(),
+                                          Store.COLUMN_NAME_LOGO) + "." +
+                ___Content_TestUtils.extension(entityInstance.getLogoMimeType())
+        );
+        log.debug("logo saved to {}", path.toAbsolutePath());
     }
 
     // ---------------------------------------------------------------------------------------------
