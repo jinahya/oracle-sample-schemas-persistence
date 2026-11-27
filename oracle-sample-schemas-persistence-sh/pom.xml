@@ -29,12 +29,12 @@
     </dependency>
     <dependency>
       <groupId>io.github.jinahya</groupId>
-      <artifactId>jinahya-persistence-more-test</artifactId>
+      <artifactId>jinahya-persistence-more-test-11</artifactId>
       <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>io.github.jinahya</groupId>
-      <artifactId>jinahya-persistence-test-utils</artifactId>
+      <artifactId>jinahya-persistence-test-utils-11</artifactId>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -68,7 +68,7 @@
       <scope>provided</scope>
     </dependency>
     <dependency>
-      <groupId>org.eclipse</groupId>
+      <groupId>org.eclipse.yasson</groupId>
       <artifactId>yasson</artifactId>
       <scope>test</scope>
     </dependency>
@@ -133,7 +133,6 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-failsafe-plugin</artifactId>
-        <version>${version.maven-failsafe}</version>
         <configuration>
           <useModulePath>false</useModulePath>
         </configuration>

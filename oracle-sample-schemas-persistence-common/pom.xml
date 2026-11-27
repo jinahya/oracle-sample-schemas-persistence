@@ -19,12 +19,12 @@
 
     <dependency>
       <groupId>io.github.jinahya</groupId>
-      <artifactId>jinahya-persistence-more</artifactId>
+      <artifactId>jinahya-persistence-more-11</artifactId>
       <scope>compile</scope>
     </dependency>
     <dependency>
       <groupId>io.github.jinahya</groupId>
-      <artifactId>jinahya-persistence-utils</artifactId>
+      <artifactId>jinahya-persistence-utils-11</artifactId>
       <scope>compile</scope>
     </dependency>
     <dependency>
@@ -50,7 +50,7 @@
     </dependency>
 
     <dependency>
-      <groupId>org.eclipse</groupId>
+      <groupId>org.eclipse.yasson</groupId>
       <artifactId>yasson</artifactId>
       <scope>test</scope>
     </dependency>
