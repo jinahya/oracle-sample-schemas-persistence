@@ -87,8 +87,8 @@ public abstract class _Entity_PersistenceTest<T, U>
      * @param attributeName the attribute name to convert; {@code countryIsoCode}, say.
      * @return the converted name; {@code COUNTRY_ISO_CODE} for the example above.
      * @implNote An underscore goes wherever a lower-case letter or a digit is followed by
-     *         an upper-case one, which is the boundary the constants in this project are spelled
-     *         with.
+     * an upper-case one, which is the boundary the constants in this project are spelled
+     * with.
      */
     private static String toUpperSnakeCase(final String attributeName) {
         return attributeName.replaceAll("(?<=[a-z0-9])(?=[A-Z])", "_").toUpperCase(Locale.ROOT);
@@ -97,12 +97,12 @@ public abstract class _Entity_PersistenceTest<T, U>
     /**
      * Creates a new instance for the specified persistence class.
      *
-     * @param targetClass the class of the entity under test.
+     * @param targetClass         the class of the entity under test.
      * @param idClass             the class of the identifier of the entity, or its id class.
      * @param persistenceUnitName the name of the module's unit-test persistence unit.
      */
     protected _Entity_PersistenceTest(final Class<T> targetClass, final Class<U> idClass,
-                                     final String persistenceUnitName) {
+                                      final String persistenceUnitName) {
         super(targetClass);
         this.idClass = Objects.requireNonNull(idClass, "idClass is null");
         this.persistenceUnitName =
@@ -118,7 +118,7 @@ public abstract class _Entity_PersistenceTest<T, U>
     private <R> R applyEntityManagerFactory(
             final Function<? super EntityManagerFactory, ? extends R> function) {
         return JinahyaPersistenceTestUtils.applyCachedEntityManagerFactory(persistenceUnitName,
-                                                                           function);
+                function);
     }
 
     /**
@@ -151,8 +151,8 @@ public abstract class _Entity_PersistenceTest<T, U>
      *
      * @return an optional of the reference selected; {@code empty} when there is no instance.
      * @apiNote The entity manager is closed when this method returns, so the reference is
-     *         detached; only its identifier is safe to read, for its state may never have been
-     *         loaded.
+     * detached; only its identifier is safe to read, for its state may never have been
+     * loaded.
      */
     protected Optional<T> selectRandomEntityReference_() {
         return applyEntityManager_(
@@ -189,7 +189,7 @@ public abstract class _Entity_PersistenceTest<T, U>
                 }
                 final var modifiers = field.getModifiers();
                 assertThat(Modifier.isStatic(modifiers) && Modifier.isFinal(modifiers)
-                           && field.getType() == String.class)
+                        && field.getType() == String.class)
                         .as("%s.%s is a static final String", c.getSimpleName(), field.getName())
                         .isTrue();
                 field.setAccessible(true);
@@ -210,13 +210,13 @@ public abstract class _Entity_PersistenceTest<T, U>
      * every such constant names a managed attribute of the type.
      *
      * @implNote The first direction runs from the attribute to the constant, so an
-     *         attribute with no constant is skipped; whether every attribute ought to have one is a
-     *         different question. The second runs from the constant to the attribute, so a constant
-     *         holding a name the provider does not manage the type by -- one left behind by a
-     *         renamed field, or one naming an attribute of some other class -- fails. A path into
-     *         an embedded attribute is not an attribute name; it is declared as an
-     *         {@code ATTRIBUTE_PATH_*} constant and checked by
-     *         {@link #_Resolvable_ATTRIBUTE_PATH_()}.
+     * attribute with no constant is skipped; whether every attribute ought to have one is a
+     * different question. The second runs from the constant to the attribute, so a constant
+     * holding a name the provider does not manage the type by -- one left behind by a
+     * renamed field, or one naming an attribute of some other class -- fails. A path into
+     * an embedded attribute is not an attribute name; it is declared as an
+     * {@code ATTRIBUTE_PATH_*} constant and checked by
+     * {@link #_Resolvable_ATTRIBUTE_PATH_()}.
      */
     @DisplayName("every ATTRIBUTE_NAME_* constant names a managed attribute, and vice versa")
     @Test
@@ -234,15 +234,15 @@ public abstract class _Entity_PersistenceTest<T, U>
             }
             assertThat(constants.get(constantName))
                     .as("%s.%s, for the managed attribute %s", targetClass.getSimpleName(),
-                        constantName,
-                        attributeName)
+                            constantName,
+                            attributeName)
                     .isEqualTo(attributeName);
         }
         constants.forEach(
                 (constantName, value) -> assertThatCode(() -> managedType.getAttribute(value))
                         .as("%s.%s = \"%s\" names a managed attribute of %s",
-                            targetClass.getSimpleName(), constantName, value,
-                            managedType.getJavaType().getSimpleName())
+                                targetClass.getSimpleName(), constantName, value,
+                                managedType.getJavaType().getSimpleName())
                         .doesNotThrowAnyException());
     }
 
@@ -266,8 +266,8 @@ public abstract class _Entity_PersistenceTest<T, U>
             final var resolved = JinayaManagedTypeUtils.resolveAttributePath(managedType, path);
             assertThat(resolved.getName())
                     .as("%s.%s = \"%s\" resolves to its last segment", targetClass.getSimpleName(),
-                        constantName,
-                        path)
+                            constantName,
+                            path)
                     .isEqualTo(path.substring(path.lastIndexOf('.') + 1));
         });
     }
@@ -280,7 +280,7 @@ public abstract class _Entity_PersistenceTest<T, U>
      * {@link #randomizedEntityInstancePersisted__(EntityManagerFactory, EntityManager, Object)}.
      *
      * @implNote The work happens in a transaction which is always rolled back, so the row
-     *         never survives the test.
+     * never survives the test.
      */
     @Test
     protected void persistRandomizedEntityInstance__() {
@@ -307,12 +307,12 @@ public abstract class _Entity_PersistenceTest<T, U>
      * {@link #randomEntityInstanceSelected__(EntityManagerFactory, EntityManager, Object)}.
      *
      * @implNote The selection and the callback both run inside a transaction which is
-     *         rolled back, so the instance handed over is still managed, and nothing the callback
-     *         does survives the test.
+     * rolled back, so the instance handed over is still managed, and nothing the callback
+     * does survives the test.
      * @implSpec Selecting from an empty table is not a failure: the schema is generated
-     *         empty, so
-     *         {@link #randomEntityInstanceSelected__(EntityManagerFactory, EntityManager, Object)}
-     *         is invoked only when an earlier test of the run committed a row.
+     * empty, so
+     * {@link #randomEntityInstanceSelected__(EntityManagerFactory, EntityManager, Object)}
+     * is invoked only when an earlier test of the run committed a row.
      */
     @Test
     protected void selectRandomEntityInstance__() {
@@ -336,7 +336,7 @@ public abstract class _Entity_PersistenceTest<T, U>
      * @param entityManager        the entity manager which selected the instance.
      * @param entityInstance       the randomly selected instance.
      * @implSpec This class does nothing with it; a subclass overrides this method to assert
-     *         whatever its entity promises of a row which is in the database.
+     * whatever its entity promises of a row which is in the database.
      */
     protected void randomEntityInstanceSelected__(final EntityManagerFactory entityManagerFactory,
                                                   final EntityManager entityManager,

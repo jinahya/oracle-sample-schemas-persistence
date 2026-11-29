@@ -114,7 +114,7 @@ public interface __Object_Test<T> {
         // woven, the getters equals reads go through EclipseLink, which fails on the instances
         // EqualsVerifier builds; the unwoven runs verify the same methods
         assumeFalse(JinahyaPersistenceProviderTestUtils.isWovenByEclipseLink(targetClass()),
-                    "woven by EclipseLink");
+                "woven by EclipseLink");
         final var verifier = equals_verifier_();
         verifier.verify();
     }
@@ -136,15 +136,15 @@ public interface __Object_Test<T> {
             final var reader = descriptor.getReadMethod();
             final var writer = descriptor.getWriteMethod();
             if (reader == null || writer == null
-                || reader.isAnnotationPresent(Transient.class)
-                || writer.isAnnotationPresent(Transient.class)) {
+                    || reader.isAnnotationPresent(Transient.class)
+                    || writer.isAnnotationPresent(Transient.class)) {
                 continue;
             }
             reader.setAccessible(true);
             writer.setAccessible(true);
             assertThatCode(() -> writer.invoke(instance, reader.invoke(instance)))
                     .as("%s.%s(%s())", targetClass.getSimpleName(), writer.getName(),
-                        reader.getName())
+                            reader.getName())
                     .doesNotThrowAnyException();
         }
     }
