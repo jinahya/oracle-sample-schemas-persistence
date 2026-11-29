@@ -168,8 +168,9 @@
       </plugin>
       <!--
         The test bases every schema module shares, in the project root's src/test-shared/java; each module compiles
-        them into its own test classes. maven.multiModuleProjectDirectory is the directory holding .mvn, the
-        project root, wherever the build is started from.
+        them into its own test classes. The path is the module's parent directory, the project root, and not
+        maven.multiModuleProjectDirectory, which is the projects/ directory of jakarta-persistence-applied-book-projects
+        when the build is started there (-Pall).
       -->
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
@@ -183,7 +184,7 @@
             </goals>
             <configuration>
               <sources>
-                <source>${maven.multiModuleProjectDirectory}/src/test-shared/java</source>
+                <source>${project.basedir}/../src/test-shared/java</source>
               </sources>
             </configuration>
           </execution>
