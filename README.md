@@ -117,7 +117,7 @@ The hook takes a few environment variables: `SAMPLE_SCHEMAS_PASSWORD`,
 `SAMPLE_SCHEMAS_PDB`, `SAMPLE_SCHEMAS_ROOT`, and `SAMPLE_SCHEMAS_OVERWRITE=true` to force a
 reinstall -- which **drops the existing schemas and their data**.
 
-To install by hand instead, see [README_BAK.md](README_BAK.md).
+To install by hand instead, see `ORACLE_INSTALLING_BY_HAND.md`, at the root of the book's repository.
 
 ## JDBC URLs
 

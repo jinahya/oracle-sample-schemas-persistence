@@ -17,10 +17,6 @@
   <description>Persistence for Oracle Sample Databases</description>
   <url>https://github.com/jinahya/${project.artifactId}</url>
   <inceptionYear>2024</inceptionYear>
-  <organization>
-    <name>Jinahya, Inc.</name>
-    <url>https://jinahya.com</url>
-  </organization>
 
   <developers>
     <developer>
