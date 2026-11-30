@@ -478,7 +478,7 @@ public abstract class MappedJobHistory {
             precision = COLUMN_PRECISION_DEPARTMENT_ID,
             scale = COLUMN_SCALE_DEPARTMENT_ID,
             comment = "Department id in which the employee worked in the past; foreign key to " +
-                    "deparment_id column in the departments table"
+                    "department_id column in the departments table"
     )
     private Integer departmentId;
 }

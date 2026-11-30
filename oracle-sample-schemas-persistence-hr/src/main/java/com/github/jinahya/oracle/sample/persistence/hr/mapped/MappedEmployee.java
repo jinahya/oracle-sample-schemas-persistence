@@ -946,7 +946,7 @@ public abstract class MappedEmployee {
     @Column(name = COLUMN_NAME_COMMISSION_PCT, nullable = true, insertable = true, updatable = true,
             precision = COLUMN_PRECISION_COMMISSION_PCT, scale = COLUMN_SCALE_COMMISSION_PCT,
             comment = "Commission percentage of the employee; Only employees in sales\n" +
-                    "department elgible for commission percentage")
+                    "department eligible for commission percentage")
     private BigDecimal commissionPct;
 
     // ---------------------------------------------------------------------------------------------
